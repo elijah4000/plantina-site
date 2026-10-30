@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plantina Privacy Policy</title>
+<meta name="description" content="Privacy policy for Plantina, the plant watering reminder app.">
+<style>
+  :root {
+    --bg: #F6F2EA; --surface: #FFFDF8; --border: #E4DCCB; --text: #2F3A2D;
+    --muted: #6F7867; --primary: #40683D; --soft: #DDE9D5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1A201A; --surface: #232B23; --border: #374236; --text: #ECE8DC;
+      --muted: #A6AE9E; --primary: #AED3A6; --soft: #2F4330;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  header span { font-size: 36px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0; }
+  .updated { color: var(--muted); margin: 0 0 20px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  nav button {
+    font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  }
+  nav button[aria-pressed="true"] { background: var(--soft); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+  .summary { background: var(--soft); color: var(--primary); border-radius: 20px; padding: 16px 20px; font-weight: 600; }
+  section { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 4px 20px 12px; margin-top: 16px; }
+  h2 { font-size: 18px; margin: 16px 0 4px; }
+  a { color: var(--primary); }
+</style>
+</head>
+<body>
+<main>
+  <header><span aria-hidden="true">🌿</span><h1 id="title"></h1></header>
+  <p class="updated" id="updated"></p>
+  <nav id="langs" aria-label="Language"></nav>
+  <p class="summary" id="summary"></p>
+  <div id="sections"></div>
+</main>
+
+<script>
+// ⚠️ Before publishing: replace CONTACT_EMAIL below with the address people can write to.
+const CONTACT_EMAIL = 'elijahpare18@gmail.com';
+const UPDATED = '2026-10-23';
+
+const LINKS = {
+  apple: 'https://www.apple.com/legal/privacy/',
+  google: 'https://policies.google.com/privacy',
+  revenuecat: 'https://www.revenuecat.com/privacy/',
+};
+
+const T = {
+  en: {
+    name: 'English', title: 'Plantina Privacy Policy', updated: 'Last updated:',
+    summary: 'Plantina does not collect your personal data. There is no account, no advertising, no analytics and no tracking. Your plants stay on your phone.',
+    sections: [
+      ['Data stored on your device', 'Your plants, watering history, photos and settings are saved only inside the app on your device. We have no servers and cannot see this data. It is deleted when you uninstall the app.'],
+      ['Camera and photos', 'Plantina asks for the camera or your photo library only when you choose to add a picture of a plant. The selected photo is copied into the app’s storage on your device and is never uploaded.'],
+      ['Notifications', 'Watering reminders are scheduled locally on your device. No notification server is involved.'],
+      ['Backups', 'When you export a backup, Plantina creates a file and lets you decide where to save or send it. Any service you choose (for example cloud storage or email) has its own privacy policy.'],
+      ['Purchases', 'The Plantina Pro purchase is handled by the App Store or Google Play. To confirm purchases we use RevenueCat, which receives an anonymous app-specific identifier and purchase details (product, price, date, country). It does not receive your name or email address. See the privacy policies of {apple}, {google} and {revenuecat}.'],
+      ['Children', 'Plantina is suitable for all ages and does not knowingly collect personal data from anyone, including children.'],
+      ['Changes', 'If this policy changes, we will update this page and the date above.'],
+      ['Contact', 'Questions? Write to {email}.'],
+    ],
+  },
+  es: {
+    name: 'Español', title: 'Política de privacidad de Plantina', updated: 'Última actualización:',
+    summary: 'Plantina no recopila tus datos personales. Sin cuentas, sin publicidad, sin analíticas y sin rastreo. Tus plantas se quedan en tu teléfono.',
+    sections: [
+      ['Datos guardados en tu dispositivo', 'Tus plantas, el historial de riego, las fotos y los ajustes se guardan solo dentro de la app, en tu dispositivo. No tenemos servidores y no podemos ver estos datos. Se borran al desinstalar la app.'],
+      ['Cámara y fotos', 'Plantina solo pide acceso a la cámara o a tus fotos cuando decides añadir una imagen de una planta. La foto elegida se copia en el almacenamiento de la app en tu dispositivo y nunca se sube a internet.'],
+      ['Notificaciones', 'Los recordatorios de riego se programan localmente en tu dispositivo. No interviene ningún servidor de notificaciones.'],
+      ['Copias de seguridad', 'Al exportar una copia, Plantina crea un archivo y tú decides dónde guardarlo o a quién enviarlo. El servicio que elijas (por ejemplo, almacenamiento en la nube o correo) tiene su propia política de privacidad.'],
+      ['Compras', 'La compra de Plantina Pro la gestiona App Store o Google Play. Para confirmar las compras usamos RevenueCat, que recibe un identificador anónimo propio de la app y los datos de la compra (producto, precio, fecha, país). No recibe tu nombre ni tu correo. Consulta las políticas de privacidad de {apple}, {google} y {revenuecat}.'],
+      ['Menores', 'Plantina es apta para todas las edades y no recopila conscientemente datos personales de nadie, incluidos los menores.'],
+      ['Cambios', 'Si esta política cambia, actualizaremos esta página y la fecha indicada arriba.'],
+      ['Contacto', '¿Tienes dudas? Escríbenos a {email}.'],
+    ],
+  },
+  it: {
+    name: 'Italiano', title: 'Informativa sulla privacy di Plantina', updated: 'Ultimo aggiornamento:',
+    summary: 'Plantina non raccoglie i tuoi dati personali. Nessun account, nessuna pubblicità, nessuna analisi e nessun tracciamento. Le tue piante restano sul tuo telefono.',
+    sections: [
+      ['Dati salvati sul tuo dispositivo', 'Le tue piante, lo storico delle annaffiature, le foto e le impostazioni sono salvati solo all’interno dell’app, sul tuo dispositivo. Non abbiamo server e non possiamo vedere questi dati. Vengono eliminati quando disinstalli l’app.'],
+      ['Fotocamera e foto', 'Plantina chiede l’accesso alla fotocamera o alle foto solo quando scegli di aggiungere un’immagine di una pianta. La foto scelta viene copiata nello spazio dell’app sul tuo dispositivo e non viene mai caricata online.'],
+      ['Notifiche', 'I promemoria di annaffiatura vengono programmati localmente sul tuo dispositivo. Non viene usato alcun server di notifiche.'],
+      ['Backup', 'Quando esporti un backup, Plantina crea un file e sei tu a decidere dove salvarlo o a chi inviarlo. Il servizio che scegli (ad esempio cloud o e-mail) ha una propria informativa sulla privacy.'],
+      ['Acquisti', 'L’acquisto di Plantina Pro è gestito da App Store o Google Play. Per confermare gli acquisti usiamo RevenueCat, che riceve un identificativo anonimo specifico dell’app e i dettagli dell’acquisto (prodotto, prezzo, data, paese). Non riceve il tuo nome né il tuo indirizzo e-mail. Consulta le informative di {apple}, {google} e {revenuecat}.'],
+      ['Minori', 'Plantina è adatta a tutte le età e non raccoglie consapevolmente dati personali di nessuno, minori compresi.'],
+      ['Modifiche', 'Se questa informativa cambia, aggiorneremo questa pagina e la data indicata sopra.'],
+      ['Contatti', 'Domande? Scrivi a {email}.'],
+    ],
+  },
+  fr: {
+    name: 'Français', title: 'Politique de confidentialité de Plantina', updated: 'Dernière mise à jour :',
+    summary: 'Plantina ne collecte pas vos données personnelles. Pas de compte, pas de publicité, pas de statistiques, pas de pistage. Vos plantes restent sur votre téléphone.',
+    sections: [
+      ['Données enregistrées sur votre appareil', 'Vos plantes, l’historique d’arrosage, les photos et les réglages sont enregistrés uniquement dans l’appli, sur votre appareil. Nous n’avons pas de serveur et ne pouvons pas voir ces données. Elles sont supprimées si vous désinstallez l’appli.'],
+      ['Appareil photo et photos', 'Plantina demande l’accès à l’appareil photo ou à vos photos uniquement lorsque vous choisissez d’ajouter une image d’une plante. La photo choisie est copiée dans l’espace de l’appli sur votre appareil et n’est jamais envoyée en ligne.'],
+      ['Notifications', 'Les rappels d’arrosage sont programmés localement sur votre appareil. Aucun serveur de notifications n’est utilisé.'],
+      ['Sauvegardes', 'Lorsque vous exportez une sauvegarde, Plantina crée un fichier et vous choisissez où l’enregistrer ou à qui l’envoyer. Le service choisi (par exemple stockage en ligne ou e-mail) a sa propre politique de confidentialité.'],
+      ['Achats', 'L’achat de Plantina Pro est géré par l’App Store ou Google Play. Pour confirmer les achats, nous utilisons RevenueCat, qui reçoit un identifiant anonyme propre à l’appli et les détails de l’achat (produit, prix, date, pays). Il ne reçoit ni votre nom ni votre adresse e-mail. Consultez les politiques de confidentialité d’{apple}, de {google} et de {revenuecat}.'],
+      ['Enfants', 'Plantina convient à tous les âges et ne collecte sciemment aucune donnée personnelle, y compris celles des enfants.'],
+      ['Modifications', 'Si cette politique change, nous mettrons à jour cette page et la date ci-dessus.'],
+      ['Contact', 'Une question ? Écrivez à {email}.'],
+    ],
+  },
+  nl: {
+    name: 'Nederlands', title: 'Privacybeleid van Plantina', updated: 'Laatst bijgewerkt:',
+    summary: 'Plantina verzamelt geen persoonsgegevens. Geen account, geen advertenties, geen statistieken en geen tracking. Je planten blijven op je telefoon.',
+    sections: [
+      ['Gegevens op je apparaat', 'Je planten, watergeschiedenis, foto’s en instellingen worden alleen in de app op je apparaat opgeslagen. We hebben geen servers en kunnen deze gegevens niet zien. Ze worden verwijderd als je de app verwijdert.'],
+      ['Camera en foto’s', 'Plantina vraagt alleen toegang tot de camera of je foto’s als je zelf een foto van een plant wilt toevoegen. De gekozen foto wordt gekopieerd naar de opslag van de app op je apparaat en nooit geüpload.'],
+      ['Meldingen', 'Herinneringen om water te geven worden lokaal op je apparaat ingepland. Er komt geen meldingenserver aan te pas.'],
+      ['Back-ups', 'Als je een back-up exporteert, maakt Plantina een bestand en bepaal jij waar je het bewaart of naartoe stuurt. De dienst die je kiest (bijvoorbeeld cloudopslag of e-mail) heeft een eigen privacybeleid.'],
+      ['Aankopen', 'De aankoop van Plantina Pro verloopt via de App Store of Google Play. Om aankopen te bevestigen gebruiken we RevenueCat, dat een anonieme, app-specifieke ID en aankoopgegevens ontvangt (product, prijs, datum, land). Het ontvangt niet je naam of e-mailadres. Zie het privacybeleid van {apple}, {google} en {revenuecat}.'],
+      ['Kinderen', 'Plantina is geschikt voor alle leeftijden en verzamelt bewust geen persoonsgegevens van wie dan ook, ook niet van kinderen.'],
+      ['Wijzigingen', 'Als dit beleid verandert, werken we deze pagina en de datum hierboven bij.'],
+      ['Contact', 'Vragen? Mail naar {email}.'],
+    ],
+  },
+  'pt-BR': {
+    name: 'Português (Brasil)', title: 'Política de privacidade do Plantina', updated: 'Última atualização:',
+    summary: 'O Plantina não coleta seus dados pessoais. Sem cadastro, sem anúncios, sem análises e sem rastreamento. Suas plantas ficam no seu celular.',
+    sections: [
+      ['Dados salvos no seu aparelho', 'Suas plantas, o histórico de regas, as fotos e os ajustes ficam salvos apenas dentro do app, no seu aparelho. Não temos servidores e não conseguimos ver esses dados. Eles são apagados quando você desinstala o app.'],
+      ['Câmera e fotos', 'O Plantina só pede acesso à câmera ou às suas fotos quando você escolhe adicionar uma imagem de uma planta. A foto escolhida é copiada para o armazenamento do app no seu aparelho e nunca é enviada para a internet.'],
+      ['Notificações', 'Os lembretes de rega são agendados localmente no seu aparelho. Nenhum servidor de notificações é usado.'],
+      ['Backups', 'Ao exportar um backup, o Plantina cria um arquivo e você decide onde salvar ou para quem enviar. O serviço que você escolher (por exemplo, armazenamento em nuvem ou e-mail) tem sua própria política de privacidade.'],
+      ['Compras', 'A compra do Plantina Pro é processada pela App Store ou pelo Google Play. Para confirmar as compras, usamos o RevenueCat, que recebe um identificador anônimo do app e os dados da compra (produto, preço, data, país). Ele não recebe seu nome nem seu e-mail. Veja as políticas de privacidade da {apple}, do {google} e do {revenuecat}.'],
+      ['Crianças', 'O Plantina é adequado para todas as idades e não coleta intencionalmente dados pessoais de ninguém, incluindo crianças.'],
+      ['Alterações', 'Se esta política mudar, vamos atualizar esta página e a data acima.'],
+      ['Contato', 'Dúvidas? Escreva para {email}.'],
+    ],
+  },
+  ja: {
+    name: '日本語', title: 'Plantina プライバシーポリシー', updated: '最終更新日：',
+    summary: 'Plantinaは個人データを収集しません。アカウント登録、広告、アクセス解析、トラッキングは一切ありません。植物のデータはお使いの端末に保存されます。',
+    sections: [
+      ['端末に保存されるデータ', '植物、水やりの記録、写真、設定は、端末内のアプリにのみ保存されます。私たちはサーバーを持っておらず、これらのデータを見ることはできません。アプリを削除するとデータも削除されます。'],
+      ['カメラと写真', 'Plantinaがカメラや写真ライブラリへのアクセスを求めるのは、植物の写真を追加するときだけです。選んだ写真は端末内のアプリ領域にコピーされ、インターネットにアップロードされることはありません。'],
+      ['通知', '水やりのリマインダーは端末内で設定されます。通知サーバーは使用していません。'],
+      ['バックアップ', 'バックアップを書き出すと、Plantinaがファイルを作成し、保存先や送信先はあなたが選びます。選んだサービス（クラウドストレージやメールなど）には、それぞれのプライバシーポリシーが適用されます。'],
+      ['購入', 'Plantina Proの購入はApp StoreまたはGoogle Playで処理されます。購入の確認にはRevenueCatを使用しており、RevenueCatはアプリ固有の匿名IDと購入情報（商品、価格、日付、国）を受け取ります。お名前やメールアドレスは受け取りません。詳しくは{apple}、{google}、{revenuecat}のプライバシーポリシーをご覧ください。'],
+      ['お子さまについて', 'Plantinaはすべての年齢の方にご利用いただけます。お子さまを含め、どなたの個人データも意図的に収集することはありません。'],
+      ['変更について', '本ポリシーを変更する場合は、このページと上記の日付を更新します。'],
+      ['お問い合わせ', 'ご質問は {email} までお寄せください。'],
+    ],
+  },
+};
+
+const NAMES = { apple: 'Apple', google: 'Google', revenuecat: 'RevenueCat' };
+
+function fill(text) {
+  const el = document.createElement('p');
+  // Build safely with text nodes and links instead of innerHTML.
+  text.split(/(\{\w+\})/).forEach((part) => {
+    const key = part.slice(1, -1);
+    if (part.startsWith('{') && LINKS[key]) {
+      const a = document.createElement('a');
+      a.href = LINKS[key];
+      a.textContent = NAMES[key];
+      a.rel = 'noopener';
+      el.append(a);
+    } else if (part === '{email}') {
+      const a = document.createElement('a');
+      a.href = 'mailto:' + CONTACT_EMAIL;
+      a.textContent = CONTACT_EMAIL;
+      el.append(a);
+    } else {
+      el.append(part);
+    }
+  });
+  return el;
+}
+
+function show(code) {
+  const t = T[code];
+  document.documentElement.lang = code;
+  document.title = t.title;
+  document.getElementById('title').textContent = t.title;
+  document.getElementById('updated').textContent = `${t.updated} ${new Intl.DateTimeFormat(code, { dateStyle: 'long' }).format(new Date(UPDATED + 'T12:00:00'))}`;
+  document.getElementById('summary').textContent = t.summary;
+  const container = document.getElementById('sections');
+  container.replaceChildren(...t.sections.map(([heading, body]) => {
+    const section = document.createElement('section');
+    const h2 = document.createElement('h2');
+    h2.textContent = heading;
+    section.append(h2, fill(body));
+    return section;
+  }));
+  document.querySelectorAll('#langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === code)));
+  try { history.replaceState(null, '', '#' + code); } catch {}
+}
+
+const nav = document.getElementById('langs');
+for (const [code, t] of Object.entries(T)) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.dataset.lang = code;
+  b.textContent = t.name;
+  b.addEventListener('click', () => show(code));
+  nav.append(b);
+}
+
+// Pick the language: #es in the link, then the browser's languages, then English.
+function pick() {
+  const hash = location.hash.slice(1);
+  if (T[hash]) return hash;
+  for (const lang of navigator.languages || [navigator.language]) {
+    if (T[lang]) return lang;
+    const base = lang.split('-')[0];
+    if (base === 'pt') return 'pt-BR';
+    if (T[base]) return base;
+  }
+  return 'en';
+}
+show(pick());
+</script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plantina Help</title>
+<meta name="description" content="Help and support for Plantina, the plant watering reminder app.">
+<style>
+  :root {
+    --bg: #F6F2EA; --surface: #FFFDF8; --border: #E4DCCB; --text: #2F3A2D;
+    --muted: #6F7867; --primary: #40683D; --soft: #DDE9D5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1A201A; --surface: #232B23; --border: #374236; --text: #ECE8DC;
+      --muted: #A6AE9E; --primary: #AED3A6; --soft: #2F4330;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  header span { font-size: 36px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0; }
+  .intro { color: var(--muted); margin: 0 0 20px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  nav button {
+    font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  }
+  nav button[aria-pressed="true"] { background: var(--soft); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+  details { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 14px 20px; margin-top: 12px; }
+  summary { font-weight: 700; cursor: pointer; }
+  details p { margin: 10px 0 2px; }
+  .contact { background: var(--soft); color: var(--primary); border-radius: 20px; padding: 16px 20px; margin-top: 24px; font-weight: 600; }
+  a { color: var(--primary); }
+</style>
+</head>
+<body>
+<main>
+  <header><span aria-hidden="true">🌿</span><h1 id="title"></h1></header>
+  <p class="intro" id="intro"></p>
+  <nav id="langs" aria-label="Language"></nav>
+  <div id="faq"></div>
+  <p class="contact" id="contact"></p>
+</main>
+
+<script>
+// ⚠️ Before publishing: use the same address as on the privacy page.
+const CONTACT_EMAIL = 'elijahpare18@gmail.com';
+
+const T = {
+  en: {
+    name: 'English', title: 'Plantina Help', intro: 'Answers to common questions. Can’t find yours? Write to us.',
+    contact: 'Still need help? Email {email} and we’ll get back to you.',
+    faq: [
+      ['How do I add a plant?', 'On the Plants tab, tap “Add a plant”, pick your plant from the list (or choose “Something else”), and tap “Save plant”. The watering interval is filled in for you and you can adjust it. The free version holds up to 5 plants.'],
+      ['I’m not getting reminders', 'In Plantina, open Settings and check that the daily reminder is on and the time is right. Then check that notifications for Plantina are allowed in your phone’s settings, and that Focus or Do Not Disturb isn’t hiding them. Reminders are planned two weeks ahead and refresh every time you open the app, so open it now and then.'],
+      ['What does seasonal watering do?', 'Plants need less water in winter. With seasonal watering on, Plantina leaves up to 50% more time between waterings in the colder months. Choose your hemisphere in Settings so winter is in the right months for you.'],
+      ['How do I move my plants to a new phone?', 'On your old phone, open Settings → Backup → Export backup and save the file (for example to Files, iCloud Drive or email). On the new phone, install Plantina and use Settings → Backup → Import backup. Photos and history come along too.'],
+      ['I bought Pro, but it isn’t unlocked', 'Open Settings → Plantina Pro and tap “Restore purchase”. Make sure you’re signed in with the same Apple ID (or Google account) you used to buy it.'],
+      ['How do I delete my data?', 'Delete a plant from the bottom of its page. Deleting the app removes all of its data from your phone. We don’t keep any copy: your plants are stored only on your device.'],
+    ],
+  },
+  es: {
+    name: 'Español', title: 'Ayuda de Plantina', intro: 'Respuestas a las preguntas más habituales. ¿No encuentras la tuya? Escríbenos.',
+    contact: '¿Sigues necesitando ayuda? Escribe a {email} y te responderemos.',
+    faq: [
+      ['¿Cómo añado una planta?', 'En la pestaña Plantas, toca «Añadir planta», elige tu planta de la lista (u «Otra planta») y toca «Guardar planta». El intervalo de riego viene ya relleno y puedes ajustarlo. La versión gratuita admite hasta 5 plantas.'],
+      ['No me llegan los recordatorios', 'En Plantina, abre Ajustes y comprueba que el recordatorio diario está activado y la hora es correcta. Después, revisa que las notificaciones de Plantina estén permitidas en los ajustes del teléfono y que el modo Concentración o No molestar no las esté ocultando. Los recordatorios se programan con dos semanas de antelación y se actualizan cada vez que abres la app, así que ábrela de vez en cuando.'],
+      ['¿Qué hace el riego según la estación?', 'En invierno las plantas necesitan menos agua. Con esta opción activada, Plantina deja hasta un 50 % más de tiempo entre riegos en los meses fríos. Elige tu hemisferio en Ajustes para que el invierno caiga en los meses correctos.'],
+      ['¿Cómo paso mis plantas a un teléfono nuevo?', 'En el teléfono antiguo, abre Ajustes → Copia de seguridad → Exportar copia y guarda el archivo (por ejemplo, en Archivos, iCloud Drive o por correo). En el nuevo, instala Plantina y usa Ajustes → Copia de seguridad → Importar copia. Las fotos y el historial también se copian.'],
+      ['Compré Pro, pero no está desbloqueado', 'Abre Ajustes → Plantina Pro y toca «Restaurar compra». Asegúrate de usar el mismo Apple ID (o cuenta de Google) con el que lo compraste.'],
+      ['¿Cómo borro mis datos?', 'Puedes eliminar una planta desde el final de su página. Al borrar la app se eliminan todos sus datos del teléfono. No guardamos ninguna copia: tus plantas solo están en tu dispositivo.'],
+    ],
+  },
+  it: {
+    name: 'Italiano', title: 'Assistenza Plantina', intro: 'Le risposte alle domande più frequenti. Non trovi la tua? Scrivici.',
+    contact: 'Hai ancora bisogno di aiuto? Scrivi a {email} e ti risponderemo.',
+    faq: [
+      ['Come aggiungo una pianta?', 'Nella scheda Piante tocca «Aggiungi pianta», scegli la pianta dall’elenco (oppure «Un’altra pianta») e tocca «Salva pianta». L’intervallo di annaffiatura è già compilato e puoi modificarlo. La versione gratuita include fino a 5 piante.'],
+      ['Non ricevo i promemoria', 'In Plantina apri Impostazioni e controlla che il promemoria giornaliero sia attivo e l’orario corretto. Poi verifica che le notifiche di Plantina siano consentite nelle impostazioni del telefono e che le modalità Full immersion o Non disturbare non le nascondano. I promemoria vengono programmati con due settimane di anticipo e si aggiornano ogni volta che apri l’app, quindi aprila ogni tanto.'],
+      ['Cosa fa l’annaffiatura stagionale?', 'D’inverno le piante hanno bisogno di meno acqua. Con questa opzione attiva, Plantina lascia fino al 50% di tempo in più tra un’annaffiatura e l’altra nei mesi freddi. Scegli il tuo emisfero in Impostazioni perché l’inverno cada nei mesi giusti.'],
+      ['Come trasferisco le piante su un nuovo telefono?', 'Sul vecchio telefono apri Impostazioni → Backup → Esporta backup e salva il file (ad esempio in File, iCloud Drive o via e-mail). Sul nuovo telefono installa Plantina e usa Impostazioni → Backup → Importa backup. Vengono trasferiti anche foto e storico.'],
+      ['Ho acquistato Pro ma non è sbloccato', 'Apri Impostazioni → Plantina Pro e tocca «Ripristina acquisto». Assicurati di usare lo stesso ID Apple (o account Google) con cui l’hai acquistato.'],
+      ['Come elimino i miei dati?', 'Puoi eliminare una pianta dal fondo della sua pagina. Eliminando l’app vengono cancellati tutti i suoi dati dal telefono. Non conserviamo copie: le tue piante sono salvate solo sul tuo dispositivo.'],
+    ],
+  },
+  fr: {
+    name: 'Français', title: 'Aide Plantina', intro: 'Les réponses aux questions les plus fréquentes. Vous ne trouvez pas la vôtre ? Écrivez-nous.',
+    contact: 'Besoin d’aide ? Écrivez à {email}, nous vous répondrons.',
+    faq: [
+      ['Comment ajouter une plante ?', 'Dans l’onglet Plantes, touchez « Ajouter une plante », choisissez votre plante dans la liste (ou « Autre plante ») puis touchez « Enregistrer ». Le rythme d’arrosage est déjà rempli et vous pouvez l’ajuster. La version gratuite permet jusqu’à 5 plantes.'],
+      ['Je ne reçois pas les rappels', 'Dans Plantina, ouvrez Réglages et vérifiez que le rappel quotidien est activé et que l’heure est correcte. Vérifiez ensuite que les notifications de Plantina sont autorisées dans les réglages du téléphone et que le mode Concentration ou Ne pas déranger ne les masque pas. Les rappels sont prévus deux semaines à l’avance et se mettent à jour à chaque ouverture de l’appli : ouvrez-la de temps en temps.'],
+      ['À quoi sert l’arrosage selon la saison ?', 'En hiver, les plantes ont besoin de moins d’eau. Avec cette option, Plantina laisse jusqu’à 50 % de temps en plus entre deux arrosages pendant les mois froids. Choisissez votre hémisphère dans Réglages pour que l’hiver tombe aux bons mois.'],
+      ['Comment transférer mes plantes sur un nouveau téléphone ?', 'Sur l’ancien téléphone, ouvrez Réglages → Sauvegarde → Exporter une sauvegarde et enregistrez le fichier (par exemple dans Fichiers, iCloud Drive ou par e-mail). Sur le nouveau, installez Plantina puis utilisez Réglages → Sauvegarde → Importer une sauvegarde. Les photos et l’historique suivent aussi.'],
+      ['J’ai acheté Pro, mais il n’est pas débloqué', 'Ouvrez Réglages → Plantina Pro et touchez « Restaurer l’achat ». Utilisez le même identifiant Apple (ou compte Google) que pour l’achat.'],
+      ['Comment supprimer mes données ?', 'Vous pouvez supprimer une plante en bas de sa page. Supprimer l’appli efface toutes ses données du téléphone. Nous ne gardons aucune copie : vos plantes sont uniquement sur votre appareil.'],
+    ],
+  },
+  nl: {
+    name: 'Nederlands', title: 'Plantina Help', intro: 'Antwoorden op veelgestelde vragen. Staat jouw vraag er niet bij? Mail ons.',
+    contact: 'Kom je er niet uit? Mail naar {email}, dan helpen we je verder.',
+    faq: [
+      ['Hoe voeg ik een plant toe?', 'Tik op het tabblad Planten op ‘Plant toevoegen’, kies je plant uit de lijst (of ‘Iets anders’) en tik op ‘Plant bewaren’. Het schema om water te geven is al ingevuld en kun je aanpassen. De gratis versie heeft ruimte voor 5 planten.'],
+      ['Ik krijg geen herinneringen', 'Open in Plantina de Instellingen en controleer of de dagelijkse herinnering aan staat en de tijd klopt. Kijk daarna of meldingen voor Plantina zijn toegestaan in de instellingen van je telefoon, en of een focusmodus of Niet storen ze niet verbergt. Herinneringen worden twee weken vooruit gepland en ververst telkens als je de app opent, dus open hem af en toe.'],
+      ['Wat doet water geven per seizoen?', 'In de winter hebben planten minder water nodig. Met deze optie aan laat Plantina in de koude maanden tot 50% meer tijd tussen twee keer water geven. Kies in Instellingen je halfrond, zodat de winter in de juiste maanden valt.'],
+      ['Hoe zet ik mijn planten over naar een nieuwe telefoon?', 'Open op je oude telefoon Instellingen → Back-up → Back-up exporteren en bewaar het bestand (bijvoorbeeld in Bestanden, iCloud Drive of via e-mail). Installeer Plantina op de nieuwe telefoon en gebruik Instellingen → Back-up → Back-up importeren. Foto’s en geschiedenis gaan ook mee.'],
+      ['Ik heb Pro gekocht, maar het is niet ontgrendeld', 'Open Instellingen → Plantina Pro en tik op ‘Aankoop herstellen’. Gebruik hetzelfde Apple ID (of Google-account) waarmee je hebt gekocht.'],
+      ['Hoe verwijder ik mijn gegevens?', 'Je verwijdert een plant onderaan zijn pagina. Als je de app verwijdert, worden al zijn gegevens van je telefoon gewist. Wij bewaren geen kopie: je planten staan alleen op je apparaat.'],
+    ],
+  },
+  'pt-BR': {
+    name: 'Português (Brasil)', title: 'Ajuda do Plantina', intro: 'Respostas para as dúvidas mais comuns. Não achou a sua? Fale com a gente.',
+    contact: 'Ainda precisa de ajuda? Escreva para {email} e a gente responde.',
+    faq: [
+      ['Como adiciono uma planta?', 'Na aba Plantas, toque em “Adicionar planta”, escolha sua planta na lista (ou “Outra planta”) e toque em “Salvar planta”. O intervalo de rega já vem preenchido e você pode ajustar. A versão gratuita permite até 5 plantas.'],
+      ['Não estou recebendo os lembretes', 'No Plantina, abra Ajustes e confira se o lembrete diário está ativado e se o horário está certo. Depois, veja se as notificações do Plantina estão permitidas nos ajustes do celular e se o modo Foco ou Não perturbe não está escondendo os avisos. Os lembretes são programados com duas semanas de antecedência e se atualizam sempre que você abre o app, então abra de vez em quando.'],
+      ['O que faz a rega conforme a estação?', 'No inverno, as plantas precisam de menos água. Com essa opção ativada, o Plantina deixa até 50% mais tempo entre as regas nos meses frios. Escolha seu hemisfério em Ajustes para que o inverno caia nos meses certos — no Brasil, de junho a agosto.'],
+      ['Como passo minhas plantas para um celular novo?', 'No celular antigo, abra Ajustes → Backup → Exportar backup e salve o arquivo (por exemplo, em Arquivos, iCloud Drive ou por e-mail). No novo, instale o Plantina e use Ajustes → Backup → Importar backup. As fotos e o histórico também vão junto.'],
+      ['Comprei o Pro, mas ele não foi desbloqueado', 'Abra Ajustes → Plantina Pro e toque em “Restaurar compra”. Use o mesmo ID Apple (ou conta Google) da compra.'],
+      ['Como apago meus dados?', 'Você pode excluir uma planta no fim da página dela. Ao apagar o app, todos os dados dele saem do celular. Não guardamos nenhuma cópia: suas plantas ficam só no seu aparelho.'],
+    ],
+  },
+  ja: {
+    name: '日本語', title: 'Plantina ヘルプ', intro: 'よくある質問をまとめました。見つからない場合はお気軽にお問い合わせください。',
+    contact: 'ほかにご不明な点があれば、{email} までご連絡ください。',
+    faq: [
+      ['植物を追加するには？', '「植物」タブで「植物を追加」をタップし、リストから植物を選んで（または「その他の植物」）「保存」をタップします。水やりの間隔は自動で入力され、あとから変更できます。無料版では5鉢まで登録できます。'],
+      ['リマインダーが届きません', 'Plantinaの「設定」で、毎日のリマインダーがオンになっていて時刻が正しいか確認してください。次に、端末の設定でPlantinaの通知が許可されているか、集中モードやおやすみモードで通知が隠れていないかを確認してください。リマインダーは2週間先まで設定され、アプリを開くたびに更新されるので、ときどきアプリを開いてください。'],
+      ['「季節に合わせた水やり」とは？', '冬は植物が必要とする水が少なくなります。この機能をオンにすると、寒い時期は水やりの間隔を最大50%長くします。冬の時期が正しくなるよう、「設定」で北半球・南半球を選んでください。'],
+      ['新しい端末に植物を移すには？', '古い端末で「設定」→「バックアップ」→「バックアップを書き出す」を開き、ファイルを保存します（「ファイル」アプリ、iCloud Drive、メールなど）。新しい端末にPlantinaをインストールし、「設定」→「バックアップ」→「バックアップを読み込む」を使います。写真や記録も引き継がれます。'],
+      ['Proを購入したのに有効になりません', '「設定」→「Plantina Pro」を開き、「購入を復元」をタップしてください。購入時と同じApple ID（またはGoogleアカウント）でサインインしていることを確認してください。'],
+      ['データを削除するには？', '植物は、その植物のページのいちばん下から削除できます。アプリを削除すると、端末内のデータはすべて消去されます。私たちはコピーを保管していません。植物のデータはお使いの端末にのみ保存されています。'],
+    ],
+  },
+};
+
+function withEmail(text) {
+  const el = document.createElement('span');
+  text.split('{email}').forEach((part, i) => {
+    if (i > 0) {
+      const a = document.createElement('a');
+      a.href = 'mailto:' + CONTACT_EMAIL;
+      a.textContent = CONTACT_EMAIL;
+      el.append(a);
+    }
+    el.append(part);
+  });
+  return el;
+}
+
+function show(code) {
+  const t = T[code];
+  document.documentElement.lang = code;
+  document.title = t.title;
+  document.getElementById('title').textContent = t.title;
+  document.getElementById('intro').textContent = t.intro;
+  document.getElementById('faq').replaceChildren(...t.faq.map(([q, a]) => {
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    const p = document.createElement('p');
+    summary.textContent = q;
+    p.textContent = a;
+    details.append(summary, p);
+    return details;
+  }));
+  document.getElementById('contact').replaceChildren(withEmail(t.contact));
+  document.querySelectorAll('#langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === code)));
+  try { history.replaceState(null, '', '#' + code); } catch {}
+}
+
+const nav = document.getElementById('langs');
+for (const [code, t] of Object.entries(T)) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.dataset.lang = code;
+  b.textContent = t.name;
+  b.addEventListener('click', () => show(code));
+  nav.append(b);
+}
+
+function pick() {
+  const hash = location.hash.slice(1);
+  if (T[hash]) return hash;
+  for (const lang of navigator.languages || [navigator.language]) {
+    if (T[lang]) return lang;
+    const base = lang.split('-')[0];
+    if (base === 'pt') return 'pt-BR';
+    if (T[base]) return base;
+  }
+  return 'en';
+}
+show(pick());
+</script>
+</body>
+</html>

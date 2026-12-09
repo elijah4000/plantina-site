@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plantina</title>
+<style>
+  :root { --bg:#F6F2EA; --surface:#FFFDF8; --border:#E4DCCB; --text:#2F3A2D; --muted:#6F7867; --primary:#40683D; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1A201A; --surface:#232B23; --border:#374236; --text:#ECE8DC; --muted:#A6AE9E; --primary:#AED3A6; } }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif; }
+  main { max-width:560px; margin:0 auto; padding:64px 16px; text-align:center; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:24px; }
+  h1 { font-size:26px; margin:8px 0; color:var(--primary); }
+  p { margin:8px 0; } .muted { color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <div style="font-size:48px" aria-hidden="true">🌿</div>
+  <div class="card">
+    <h1 id="h"></h1>
+    <p id="b"></p>
+  </div>
+  <p class="muted"><a href="../privacy/" style="color:var(--primary)">Privacy</a> · <a href="../support/" style="color:var(--primary)">Support</a></p>
+</main>
+<script>
+const T = {
+  en: ['Email confirmed', 'Thanks! Go back to the Plantina app and sign in.'],
+  es: ['Correo confirmado', '¡Gracias! Vuelve a la app Plantina e inicia sesión.'],
+  it: ['E-mail confermata', 'Grazie! Torna all’app Plantina e accedi.'],
+  fr: ['E-mail confirmé', 'Merci ! Retournez dans l’appli Plantina et connectez-vous.'],
+  nl: ['E-mail bevestigd', 'Bedankt! Ga terug naar de Plantina-app en log in.'],
+  'pt-BR': ['E-mail confirmado', 'Obrigado! Volte ao app Plantina e entre.'],
+  ja: ['メールを確認しました', 'ありがとうございます。Plantinaアプリに戻ってログインしてください。'],
+};
+const pick = (navigator.languages || [navigator.language]).map((l) => (T[l] ? l : T[l.split('-')[0]] ? l.split('-')[0] : null)).find(Boolean) || 'en';
+document.documentElement.lang = pick;
+document.getElementById('h').textContent = T[pick][0];
+document.getElementById('b').textContent = T[pick][1];
+</script>
+</body>
+</html>
